@@ -1,0 +1,43 @@
+name: Update menus
+
+on:
+  schedule:
+    # Once a day, ~4:15 am Eastern (09:15 UTC; 5:15 am during daylight time).
+    - cron: "15 9 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-menus
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch menus from Nutrislice
+        run: npm run fetch
+
+      - name: Commit updated data
+        run: |
+          git add public/data data
+          if git diff --cached --quiet; then
+            echo "No menu changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update menus for $(TZ=America/New_York date +%F)"
+          git push

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice">
+  <g stroke="#1e1a17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- wall -->
+    <rect width="1200" height="440" fill="#f3e2d0" stroke="none"/>
+    <!-- arched windows: golden-hour sky, brick buildings, trees -->
+    <g>
+      <path d="M90 300V130a120 120 0 0 1 240 0v170z" fill="#fce3bf"/>
+      <path d="M93 250h234v47H93z" fill="#f8c98e" stroke="none"/>
+      <path d="M120 300v-90h70v90M200 300v-120h80v120" fill="#b5523b"/>
+      <path d="M135 232h12M160 232h12M135 260h12M160 260h12M215 205h14M250 205h14M215 235h14M250 235h14M215 265h14M250 265h14" stroke-width="4"/>
+      <circle cx="300" cy="262" r="30" fill="#4e9f5d"/>
+      <path d="M210 40v260M90 190h240" fill="none" stroke-width="6"/>
+      <path d="M90 300V130a120 120 0 0 1 240 0v170z" fill="none" stroke-width="9"/>
+    </g>
+    <g>
+      <path d="M480 300V130a120 120 0 0 1 240 0v170z" fill="#fce3bf"/>
+      <path d="M483 250h234v47H483z" fill="#f8c98e" stroke="none"/>
+      <circle cx="530" cy="250" r="38" fill="#0e8f7e"/>
+      <path d="M570 300v-130l40-30 40 30v130" fill="#b5523b"/>
+      <path d="M596 190h28M596 220h28M596 250h28" stroke-width="4"/>
+      <circle cx="690" cy="258" r="32" fill="#4e9f5d"/>
+      <path d="M600 40v260M480 190h240" fill="none" stroke-width="6"/>
+      <path d="M480 300V130a120 120 0 0 1 240 0v170z" fill="none" stroke-width="9"/>
+    </g>
+    <g>
+      <path d="M870 300V130a120 120 0 0 1 240 0v170z" fill="#fce3bf"/>
+      <path d="M873 250h234v47H873z" fill="#f8c98e" stroke="none"/>
+      <path d="M890 300v-110h90v110" fill="#b5523b"/>
+      <path d="M905 215h14M940 215h14M905 245h14M940 245h14M905 275h14M940 275h14" stroke-width="4"/>
+      <circle cx="1040" cy="245" r="42" fill="#4e9f5d"/>
+      <path d="M1040 287v13" fill="none"/>
+      <path d="M990 40v260M870 190h240" fill="none" stroke-width="6"/>
+      <path d="M870 300V130a120 120 0 0 1 240 0v170z" fill="none" stroke-width="9"/>
+    </g>
+    <!-- pendant lights -->
+    <g>
+      <circle cx="405" cy="112" r="44" fill="#f8c98e" stroke="none" opacity=".55"/>
+      <circle cx="795" cy="112" r="44" fill="#f8c98e" stroke="none" opacity=".55"/>
+      <path d="M405 0v78M795 0v78" fill="none" stroke-width="4"/>
+      <path d="M375 104a30 28 0 0 1 60 0z" fill="#cc0033"/>
+      <path d="M765 104a30 28 0 0 1 60 0z" fill="#cc0033"/>
+    </g>
+    <!-- counter -->
+    <rect x="-10" y="318" width="1220" height="22" rx="6" fill="#fbf7f2"/>
+    <rect x="-10" y="340" width="1220" height="110" fill="#cc0033"/>
+    <path d="M150 340v100M450 340v100M750 340v100M1050 340v100" fill="none" stroke="#a3002a" stroke-width="4"/>
+    <!-- soup pot with steam -->
+    <path d="M170 238c-12-16 12-26 0-44M205 232c-12-16 12-26 0-44M240 238c-12-16 12-26 0-44" fill="none" stroke-width="5"/>
+    <rect x="150" y="252" width="110" height="66" rx="12" fill="#0e8f7e"/>
+    <ellipse cx="205" cy="252" rx="62" ry="11" fill="#fbf7f2"/>
+    <path d="M140 270h10M260 270h10" fill="none" stroke-width="7"/>
+    <!-- pizza on a stand -->
+    <path d="M420 318v-34M396 318h48" fill="none" stroke-width="6"/>
+    <ellipse cx="420" cy="276" rx="74" ry="16" fill="#f1c45a"/>
+    <ellipse cx="420" cy="276" rx="74" ry="16" fill="none" stroke="#b9773e" stroke-width="8"/>
+    <ellipse cx="400" cy="274" rx="9" ry="4" fill="#cc0033" stroke-width="3"/>
+    <ellipse cx="440" cy="279" rx="9" ry="4" fill="#cc0033" stroke-width="3"/>
+    <ellipse cx="428" cy="269" rx="7" ry="3" fill="#cc0033" stroke-width="3"/>
+    <!-- salad bowl -->
+    <path d="M572 278c-4-26 14-40 38-38-2 24-16 36-38 38zM648 278c6-26-12-42-36-40 0 24 14 38 36 40z" fill="#4e9f5d"/>
+    <circle cx="612" cy="258" r="13" fill="#cc0033"/>
+    <path d="M545 276h134c0 26-30 42-67 42s-67-16-67-42z" fill="#fbf7f2"/>
+    <path d="M560 290c6 12 20 20 38 22" fill="none" stroke="#e9dccd" stroke-width="6"/>
+    <!-- tray with plate and cup -->
+    <rect x="730" y="304" width="200" height="14" rx="7" fill="#d99a00"/>
+    <ellipse cx="800" cy="298" rx="48" ry="9" fill="#fbf7f2"/>
+    <path d="M770 296c4-18 24-24 38-14 10-8 26 0 22 14z" fill="#b9773e"/>
+    <path d="M868 304l-4-40h40l-4 40z" fill="#7b5cd6"/>
+    <path d="M866 276h36" fill="none" stroke="#fbf7f2" stroke-width="5"/>
+    <!-- stacked bowls -->
+    <path d="M1000 318h110c0 0-6-26-55-26s-55 26-55 26z" fill="#7b5cd6"/>
+    <path d="M1006 296h98c0 0-6-22-49-22s-49 22-49 22z" fill="#fbf7f2"/>
+    <path d="M1013 276h84c0 0-6-20-42-20s-42 20-42 20z" fill="#0e8f7e"/>
+  </g>
+</svg>
