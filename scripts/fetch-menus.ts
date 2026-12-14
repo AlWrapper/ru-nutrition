@@ -110,7 +110,13 @@ async function main() {
   console.log(`User-Agent: ${USER_AGENT}`);
 
   const schools = await getJson<RawSchool[]>(`${API}/menu/api/schools/?format=json`);
-  const active = schools.filter((s) => !/closed|inactive/i.test(s.operating_status ?? ""));
+  // operating_status is "open"/"closed" *right now*, so a 4 am run would see every hall closed.
+  // Only drop locations that are switched off; days with no menu already come out as "closed".
+  const active = schools.filter((s) => !/inactive/i.test(s.operating_status ?? ""));
+  if (active.length === 0) {
+    console.error(`No active locations in Nutrislice's list (${schools.length} returned); leaving existing data untouched.`);
+    process.exit(1);
+  }
   const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
   const hhmm = (v: unknown) => (typeof v === "string" && /^\d{2}:\d{2}/.test(v) ? v.slice(0, 5) : null);
   const locations: LocationInfo[] = active.map((s) => ({
