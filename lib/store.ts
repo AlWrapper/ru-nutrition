@@ -3,18 +3,32 @@
 import { useSyncExternalStore } from "react";
 import type { Nutrition } from "./types";
 
+/** How a store reads and writes its value. The default is plain JSON in localStorage. */
+export type StoreBackend<T> = { load: () => T | null; save: (v: T) => void; clear: () => void };
+
+function localBackend<T>(key: string, initial: T): StoreBackend<T> {
+  return {
+    load: () => {
+      const raw = window.localStorage.getItem(key);
+      return raw ? { ...initial, ...JSON.parse(raw) } : null;
+    },
+    save: (v) => window.localStorage.setItem(key, JSON.stringify(v)),
+    clear: () => window.localStorage.removeItem(key),
+  };
+}
+
 /** A tiny localStorage-backed store that keeps every component (and tab) in sync. */
-function createStore<T>(key: string, initial: T) {
+export function createStore<T>(key: string, initial: T, backend?: () => StoreBackend<T>) {
   let value: T = initial;
   let loaded = false;
   const listeners = new Set<() => void>();
+  const io = () => (backend ? backend() : localBackend(key, initial));
 
   function read(): T {
     if (!loaded && typeof window !== "undefined") {
       loaded = true;
       try {
-        const raw = window.localStorage.getItem(key);
-        if (raw) value = { ...initial, ...JSON.parse(raw) };
+        value = io().load() ?? initial;
       } catch {
         /* ignore corrupt storage */
       }
@@ -25,9 +39,21 @@ function createStore<T>(key: string, initial: T) {
   function set(next: T | ((prev: T) => T)) {
     value = typeof next === "function" ? (next as (p: T) => T)(read()) : next;
     try {
-      window.localStorage.setItem(key, JSON.stringify(value));
+      io().save(value);
     } catch {
       /* storage full or disabled: keep in memory */
+    }
+    listeners.forEach((l) => l());
+  }
+
+  /** Forget the stored value (used by "Delete all my data"). */
+  function reset() {
+    value = initial;
+    loaded = true;
+    try {
+      io().clear();
+    } catch {
+      /* ignore */
     }
     listeners.forEach((l) => l());
   }
@@ -50,7 +76,7 @@ function createStore<T>(key: string, initial: T) {
     return useSyncExternalStore(subscribe, read, () => initial);
   }
 
-  return { use, set, get: read };
+  return { use, set, get: read, reset };
 }
 
 // ---- Filters & sorting ----

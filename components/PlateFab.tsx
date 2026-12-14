@@ -1,7 +1,10 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { use, useState } from "react";
 import { browser } from "react-dom";
+import { etDateString } from "@/lib/dates";
+import { logFood } from "@/lib/plan/hooks";
 import { fmt, plateTotals } from "@/lib/filters";
 import { clearPlate, plateStore, setPlateQty } from "@/lib/store";
 import { CountUp, MacroRing } from "./Bits";
@@ -22,8 +25,26 @@ export function PlateFab() {
   use(browser("The plate is stored in localStorage."));
   const { items } = plateStore.use();
   const [open, setOpen] = useState(false);
+  const [logged, setLogged] = useState(false);
+  const path = usePathname();
   const t = plateTotals(items);
   const count = items.reduce((n, i) => n + i.qty, 0);
+
+  // My Plan has its own totals and buttons; the plate would cover them.
+  if (path.startsWith("/plan")) return null;
+
+  const logPlate = () => {
+    const date = etDateString();
+    for (const i of items)
+      logFood(date, {
+        name: i.name,
+        servings: i.qty,
+        nutrition: { calories: i.nutrition.calories, protein: i.nutrition.protein, fat: i.nutrition.fat, carbs: i.nutrition.carbs },
+        source: "menu",
+        where: i.where,
+      });
+    setLogged(true);
+  };
 
   return (
     <>
@@ -31,7 +52,7 @@ export function PlateFab() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`My plate, ${count} ${count === 1 ? "item" : "items"}, ${Math.round(t.calories)} calories`}
-        className={`press fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex h-16 items-center gap-2 rounded-full bg-brand pr-5 pl-4 text-white shadow-[0_10px_30px_-8px_rgba(204,0,51,.6)] sm:right-[max(1rem,calc(50vw-24rem))] ${
+        className={`press fixed right-4 bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] z-40 flex h-16 items-center gap-2 rounded-full bg-brand pr-5 pl-4 text-white shadow-[0_10px_30px_-8px_rgba(204,0,51,.6)] sm:right-[max(1rem,calc(50vw-24rem))] ${
           count === 0 ? "pr-4" : ""
         }`}
       >
@@ -134,16 +155,27 @@ export function PlateFab() {
                   </li>
                 ))}
               </ul>
-              <button
-                type="button"
-                onClick={() => {
-                  clearPlate();
-                  setOpen(false);
-                }}
-                className="press w-full rounded-2xl border border-line py-3 font-semibold"
-              >
-                Clear plate
-              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={logPlate}
+                  disabled={logged}
+                  className="press rounded-2xl bg-brand py-3 font-bold text-white disabled:opacity-60"
+                >
+                  {logged ? "Logged in My Plan" : "Log as eaten today"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearPlate();
+                    setLogged(false);
+                    setOpen(false);
+                  }}
+                  className="press rounded-2xl border border-line py-3 font-semibold"
+                >
+                  Clear plate
+                </button>
+              </div>
             </div>
           )}
         </Sheet>

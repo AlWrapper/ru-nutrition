@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { A2HSHint } from "@/components/A2HSHint";
+import { BottomNav } from "@/components/BottomNav";
 import { Footer } from "@/components/Footer";
 import { PlateFab } from "@/components/PlateFab";
 import { ServiceWorker } from "@/components/ServiceWorker";
@@ -35,15 +36,6 @@ export const viewport: Viewport = {
   ],
 };
 
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="M20 20l-4.8-4.8" />
-    </svg>
-  );
-}
-
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
@@ -62,19 +54,12 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             <img src="/art/logo.svg" alt="" width={34} height={34} className="rounded-[10px]" />
             <span className="font-display text-[1.45rem] font-extrabold tracking-tight">RU Eats</span>
           </Link>
-          <Link
-            href="/search"
-            className="press flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink"
-            aria-label="Search all dining halls"
-          >
-            <SearchIcon />
-          </Link>
         </header>
         <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 pb-10">
           {children}
         </main>
         <Footer />
-        <Suspense fallback={null}>
+        <BottomNav />        <Suspense fallback={null}>
           <PlateFab />
         </Suspense>
         <Suspense fallback={null}>

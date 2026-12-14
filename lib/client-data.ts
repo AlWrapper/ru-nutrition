@@ -50,5 +50,23 @@ export const useIndex = () => useJson<IndexFile>("/data/index.json");
 export const useMenu = (date: string | null, loc: string | null, meal: string | null) =>
   useJson<MenuFile>(date && loc && meal ? `/data/menus/${date}/${loc}/${meal}.json` : null);
 
+/** Loads several menus for one day in parallel. Missing files come back as null. */
+export function useMenus(date: string | null, pairs: { loc: string; meal: string }[]): Loadable<(MenuFile | null)[]> {
+  const urls = date ? pairs.map((p) => `/data/menus/${date}/${p.loc}/${p.meal}.json`) : [];
+  const key = urls.join("|");
+  const [result, setResult] = useState<{ key: string; value: Loadable<(MenuFile | null)[]> } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    Promise.all(key ? key.split("|").map((u) => load<MenuFile>(u)) : []).then(
+      (data) => alive && setResult({ key, value: { state: "ready", data } }),
+      (err: Error) => alive && setResult({ key, value: { state: "error", error: err.message } }),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [key]);
+  return result?.key === key ? result.value : { state: "loading" };
+}
+
 export const useSearchIndex = (date: string | null) =>
   useJson<SearchEntry[]>(date ? `/data/search/${date}.json` : null);

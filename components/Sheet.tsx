@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 /** Bottom sheet on phones (drag the handle down to close), centered dialog on larger screens. */
 export function Sheet({
@@ -63,7 +64,9 @@ export function Sheet({
     setDy(0);
   };
 
-  return (
+  // Portaled to <body> so a sheet opened from inside a list row (an animated, stacking-context
+  // parent) still sits above everything else on the page.
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
       <div className="animate-fade absolute inset-0 bg-[#1e1a17]/45" onClick={onClose} aria-hidden />
       <div
@@ -106,6 +109,7 @@ export function Sheet({
           <div className="border-t border-line px-5 pt-3 pb-[max(0.9rem,env(safe-area-inset-bottom))]">{footer}</div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

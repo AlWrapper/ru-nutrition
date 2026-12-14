@@ -1,10 +1,11 @@
 // RU Eats service worker: app shell + last-loaded menus available offline.
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = `ru-eats-shell-${VERSION}`;
 const RUNTIME = `ru-eats-runtime-${VERSION}`;
 const PRECACHE = [
   "/",
   "/search",
+  "/plan",
   "/art/logo.svg",
   "/art/hero.svg",
   "/art/stations.svg",

@@ -43,7 +43,7 @@ export function A2HSHint() {
     <div
       role="dialog"
       aria-label="Install RU Eats"
-      className="animate-rise fixed inset-x-3 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.75rem)] z-40 mx-auto flex max-w-md items-center gap-3 rounded-3xl border border-line bg-surface p-3 shadow-xl"
+      className="animate-rise fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+9.5rem)] z-40 mx-auto flex max-w-md items-center gap-3 rounded-3xl border border-line bg-surface p-3 shadow-xl"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/art/logo.svg" alt="" width={44} height={44} className="rounded-xl" />
